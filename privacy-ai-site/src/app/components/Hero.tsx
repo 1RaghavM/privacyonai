@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useSyncExternalStore } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const DATA_POINTS = [
@@ -21,14 +21,23 @@ const DATA_POINTS = [
   "Sleep patterns",
 ];
 
+const PARTICLE_DISTANCES = [
+  210, 240, 195, 260, 225, 280, 200, 250, 215, 270, 190, 235, 255, 220, 245,
+];
+
+const PARTICLE_POSITIONS = [5,12,21,30,38,44,52,58,65,73,80,87,14,27,35,49,61,70,77,92];
+
+const subscribe = () => () => {};
+function useIsMounted() {
+  return useSyncExternalStore(subscribe, () => true, () => false);
+}
+
 export default function Hero() {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useIsMounted();
   const [agreed, setAgreed] = useState(false);
   const [particles, setParticles] = useState<
     { id: number; label: string; x: number; y: number; angle: number }[]
   >([]);
-
-  useEffect(() => setMounted(true), []);
 
   const handleAgree = useCallback(() => {
     if (agreed) return;
@@ -51,7 +60,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-bg-deep" />
 
       {/* Floating particles — client-only to avoid hydration mismatch */}
-      {mounted && [5,12,21,30,38,44,52,58,65,73,80,87,14,27,35,49,61,70,77,92].map((pos, i) => (
+      {mounted && PARTICLE_POSITIONS.map((pos, i) => (
         <div
           key={i}
           className="data-particle"
@@ -122,7 +131,7 @@ export default function Hero() {
             {agreed &&
               particles.map((p) => {
                 const rad = (p.angle * Math.PI) / 180;
-                const dist = 180 + Math.random() * 120;
+                const dist = PARTICLE_DISTANCES[p.id % PARTICLE_DISTANCES.length];
                 return (
                   <motion.div
                     key={p.id}
