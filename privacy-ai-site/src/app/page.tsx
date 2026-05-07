@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Hero from "./components/Hero";
 import ProgressBar from "./components/ProgressBar";
 import ScrollReveal from "./components/ScrollReveal";
@@ -99,10 +100,10 @@ export default function Home() {
           <ScrollReveal delay={0.2}>
             <p className="text-text-secondary text-lg leading-relaxed mb-6">
               When someone taps &ldquo;I agree&rdquo; on a privacy policy, they
-              are rarely thinking about AI. They are thinking about getting to
-              the app. But that single tap is often the moment where messages,
-              photos, searches, and typing patterns get pulled into a training
-              pipeline they will never see.
+              are not thinking about AI. They are thinking about getting into
+              the app. But that single tap is often the moment a person&apos;s
+              messages, photos, searches, and typing patterns enter the training
+              pipeline of some model they will never see.
             </p>
           </ScrollReveal>
 
@@ -112,11 +113,11 @@ export default function Home() {
                 Personal Stake
               </p>
               <p className="text-text-secondary leading-relaxed">
-                I care about this for two reasons. I am a consumer who has been
-                giving Google, Instagram, and ChatGPT data since I began using
-                the internet. I also run{" "}
+                I care about this for two reasons. I am a consumer. I have been
+                feeding Google, Instagram, and ChatGPT data since I first went
+                online. I also run{" "}
                 <span className="text-amber font-semibold">DormDish</span>, an
-                AI meal planning app with around one thousand users at Rutgers.
+                AI meal planning app with around a thousand users at Rutgers.
                 Every day I see what it means to hold user data from the other
                 side of the screen.
               </p>
@@ -134,11 +135,10 @@ export default function Home() {
 
           <ScrollReveal delay={0.1}>
             <p className="text-text-secondary text-lg leading-relaxed max-w-3xl mb-16">
-              Pew Research Center, a nonpartisan organization that has tracked
-              American attitudes toward technology for two decades, has surveyed
-              users on data privacy for years. The findings reveal a systemic
-              disconnect between what users think is happening and what actually
-              is.
+              Pew Research has been tracking American attitudes toward technology
+              for two decades. A majority of adults say they have little or no
+              understanding of what companies do with their data, and around
+              eight in ten say they feel they have little control over it.
             </p>
           </ScrollReveal>
 
@@ -171,11 +171,11 @@ export default function Home() {
             <p className="text-text-secondary leading-relaxed max-w-3xl mt-16 mx-auto text-center">
               This is not because users are lazy. Privacy policies are written to
               be scanned, not read. The average policy runs thousands of words of
-              dense legal language. People skim a few lines, look for the agree
-              button, and move on.{" "}
+              dense legal language that almost nobody sits down with. People skim
+              a few lines, find the agree button, and move on.{" "}
               <span className="text-text-primary font-semibold">
                 The companies know this. The dense format is a feature, not a
-                bug.
+                bug. The consequences happen somewhere downstream, out of view.
               </span>
             </p>
           </ScrollReveal>
@@ -194,25 +194,25 @@ export default function Home() {
               <SourceCard
                 name="Shoshana Zuboff"
                 title="The Age of Surveillance Capitalism (2019)"
-                credential="Harvard Business School professor who has spent decades studying how digital platforms reshape power"
+                credential="Harvard Business School professor who spent decades studying how digital platforms reshape power"
               />
             </ScrollReveal>
           </div>
 
           <ScrollReveal delay={0.2}>
             <PullQuote attribution="Zuboff's central argument">
-              The data is no longer just about serving you better. It is about{" "}
-              <span className="text-cyan">predicting you</span>,{" "}
-              <span className="text-amber">shaping you</span>, and{" "}
-              <span className="text-red">monetizing</span> that prediction.
+              The data no longer serves you. It{" "}
+              <span className="text-cyan">predicts you</span>,{" "}
+              <span className="text-amber">shapes you</span>, and{" "}
+              <span className="text-red">monetizes</span> that prediction.
             </PullQuote>
           </ScrollReveal>
 
           <ScrollReveal delay={0.1}>
             <p className="text-text-secondary text-lg leading-relaxed max-w-3xl mb-8">
               Clicks, hesitations, voice inflections&mdash;all of it gets
-              harvested, turned into behavioral data, and fed into prediction
-              products. These are the models and services that companies build to
+              harvested, converted into behavioral data, and fed into prediction
+              products. These are the models and services companies build to
               forecast what a user will do next, then sell that forecast to
               advertisers, insurers, or political campaigns.
             </p>
@@ -224,10 +224,9 @@ export default function Home() {
                 How It Works: Meta&apos;s Ad System
               </p>
               <p className="text-text-secondary leading-relaxed">
-                The platform takes everything it knows about a user and builds a
-                profile that predicts which ads they are most likely to click.
-                Meta then auctions that prediction off to advertisers in real
-                time.{" "}
+                The platform takes everything it knows about a user, builds a
+                profile predicting which ads they will click, and auctions that
+                prediction to advertisers in real time.{" "}
                 <span className="text-text-primary font-semibold">
                   The user is the input. The advertiser is the customer.
                 </span>
@@ -265,11 +264,11 @@ export default function Home() {
 
           <ScrollReveal delay={0.2}>
             <p className="text-text-secondary text-lg leading-relaxed mt-10 mb-6">
-              Crawford argues that AI is not some abstract thing that lives in
-              the cloud. It is built on physical infrastructure, human labor, and
-              massive scraped datasets. The models we use every day were trained
-              on text and images pulled from the open internet, often without the
-              consent of the people who made that content.
+              AI is not some abstract thing floating in a cloud. It is built on
+              physical infrastructure, human labor, and massive scraped datasets.
+              The models people use every day were trained on text and images
+              pulled from the open internet, usually without the consent of the
+              people who made that content.
             </p>
           </ScrollReveal>
 
@@ -277,7 +276,7 @@ export default function Home() {
             <PullQuote attribution="Kate Crawford">
               Crawford calls AI an{" "}
               <span className="text-amber">extraction industry</span>. A mining
-              operation at least declares itself.
+              company at least announces what it is digging for.
             </PullQuote>
           </ScrollReveal>
         </div>
@@ -294,7 +293,7 @@ export default function Home() {
             <SourceCard
               name="Helen Nissenbaum"
               title="Privacy in Context (2010)"
-              credential="Cornell Tech professor whose work on privacy has shaped academic theory and federal data frameworks"
+              credential="Cornell Tech professor whose work shaped academic theory and federal data frameworks"
               color="cyan"
             />
           </ScrollReveal>
@@ -302,9 +301,12 @@ export default function Home() {
           <ScrollReveal delay={0.2}>
             <p className="text-text-secondary text-lg leading-relaxed mt-10 mb-8">
               Privacy violations happen when information flows outside the
-              context in which it was originally shared. When you type something
+              context where it was originally shared. When you type something
               into a search bar, you expect it to stay between you and the search
-              engine.
+              engine. The problem with modern data practices is that information
+              gets pulled from its original context and pushed into a new
+              one&mdash;like training a large language model&mdash;without the
+              user having any say.
             </p>
           </ScrollReveal>
 
@@ -340,13 +342,10 @@ export default function Home() {
 
           <ScrollReveal delay={0.2}>
             <p className="text-text-secondary text-lg leading-relaxed">
-              The violation is not always about secrecy. Sometimes it is about
-              the wrong audience. The original information was fine to share with
-              one party, but it becomes a violation when that same data is fed
-              into a training dataset for a commercial model.{" "}
-              <span className="text-text-primary font-semibold">
-                The information is the same. The audience is not.
-              </span>
+              The violation is not always about secrecy. Sometimes it is just
+              the wrong audience. The search query was fine as a query. It
+              becomes a violation when it shows up in a commercial training
+              dataset without your knowledge.
             </p>
           </ScrollReveal>
         </div>
@@ -370,11 +369,11 @@ export default function Home() {
 
           <ScrollReveal delay={0.2}>
             <p className="text-text-secondary text-lg leading-relaxed mt-10 mb-6">
-              Reisner showed how a dataset called Books3, scraped from a shadow
-              library of pirated titles, ended up inside the training data of
-              several major language models. The authors had no idea. Many only
-              found out after journalists built a tool that let writers search
-              for their own names.
+              Reisner showed how a dataset called Books3&mdash;scraped from a
+              shadow library of pirated titles&mdash;ended up inside the training
+              data of several major language models. The authors had no idea.
+              Many only found out after journalists built a search tool that let
+              writers look up their own names.
             </p>
           </ScrollReveal>
 
@@ -384,15 +383,15 @@ export default function Home() {
                 Contextual Integrity in Real Time
               </p>
               <p className="text-text-secondary leading-relaxed">
-                A novelist who published a book expected it to be sold, reviewed,
-                maybe pirated by individuals. They did not expect it to become
-                training fuel for a commercial model that{" "}
+                A novelist who published a book expected it to be sold, maybe
+                reviewed, maybe pirated by individuals. They did not expect it to
+                become training material for a commercial model that{" "}
                 <span className="text-red font-semibold">
-                  competes with their own writing
+                  now competes with their own writing
                 </span>
-                . That story is a snapshot of the gap. On one side, companies
-                building frontier AI. On the other, individual people whose work
-                was already inside the model before they knew it existed.
+                . That story captures the gap exactly. On one side: companies
+                building frontier AI. On the other: people whose work was already
+                inside the model before they knew it existed.
               </p>
             </div>
           </ScrollReveal>
@@ -422,18 +421,18 @@ export default function Home() {
 
           <ScrollReveal delay={0.2}>
             <p className="text-text-secondary text-lg leading-relaxed mb-6">
-              Running DormDish has changed how I read these arguments. We collect
-              dining hall preferences, dietary restrictions, and meal history.
-              Technically I could log much more&mdash;session times, button taps,
-              drop-off points, anything I want to pipe into a better prediction
-              model.
+              Running DormDish changed how I read these arguments. We collect
+              dining preferences, dietary restrictions, and meal history.
+              Technically I could log a lot more&mdash;session times, button
+              taps, drop-off points, anything I want to pipe into a better
+              prediction model.
             </p>
           </ScrollReveal>
 
           <ScrollReveal delay={0.2}>
             <p className="text-text-secondary text-lg leading-relaxed mb-6">
-              That would make the product better. It would also mean collecting
-              far more than users expect when they sign up for a meal planner.
+              That would improve the product. It would also mean collecting far
+              more than users expect from a meal planner.
             </p>
           </ScrollReveal>
 
@@ -441,7 +440,7 @@ export default function Home() {
             <PullQuote>
               I understand now why big companies do it.{" "}
               <span className="text-red">
-                Once the pipeline exists, the tradeoffs feel nonexistent.
+                Once the pipeline is built, the temptation is frictionless.
               </span>
             </PullQuote>
           </ScrollReveal>
@@ -476,10 +475,12 @@ export default function Home() {
                   Most direct responsibility
                 </p>
                 <p className="text-text-secondary text-sm leading-relaxed">
-                  A real fix means plain-language disclosure for training use,
-                  opt-out toggles that actually work, and treating training data
-                  the way the food industry treats ingredients: list what is in
-                  it, where it came from, and stand behind the label.
+                  A real fix means a separate plain-language disclosure for
+                  training use that is not buried in a forty-page document. It
+                  means opt-out toggles that actually work and stay on. It means
+                  treating training data the way the food industry treats
+                  ingredients&mdash;list what is in it, list where it came from,
+                  and stand behind the label.
                 </p>
               </div>
             </ScrollReveal>
@@ -496,10 +497,13 @@ export default function Home() {
                   Must catch up
                 </p>
                 <p className="text-text-secondary text-sm leading-relaxed">
-                  The U.S. has no federal law defining consent for training data.
-                  Regulators need to define training data as a distinct category,
-                  set rules for scraped public content, and give people a real
-                  path to remove their work from datasets.
+                  The United States has no federal law defining what consent
+                  means for training data. The EU&apos;s AI Act and GDPR are
+                  imperfect, but they force companies to draw a line somewhere.
+                  American regulators need to define training data as a distinct
+                  category, set rules for scraped public content, and give people
+                  a real path to remove their work from datasets that already
+                  exist.
                 </p>
               </div>
             </ScrollReveal>
@@ -516,12 +520,12 @@ export default function Home() {
                   Largest collective power
                 </p>
                 <p className="text-text-secondary text-sm leading-relaxed">
-                  No one should have to read a forty-page policy to use a meal
-                  planner. But users can ask sharper questions, push back on
-                  unnecessary permissions, and support companies that disclose
-                  more. Privacy is not something a single user can
-                  fix&mdash;it&apos;s a structural problem requiring a structural
-                  answer.
+                  No one should need to read a forty-page policy to use a meal
+                  planner. But users can ask sharper questions, push back when an
+                  app requests permissions it does not need, and favor companies
+                  that disclose more. Privacy is not something a single user
+                  fixes by being careful. It is a structural problem and it needs
+                  a structural answer.
                 </p>
               </div>
             </ScrollReveal>
@@ -537,7 +541,7 @@ export default function Home() {
           </ScrollReveal>
           <ScrollReveal delay={0.1}>
             <p className="font-serif text-2xl md:text-3xl leading-snug font-semibold">
-              I don&apos;t want to abandon AI. I use it every day, and I build
+              I am not trying to abandon AI. I use it every day and I build
               with it. But the people whose data makes these systems possible{" "}
               <span className="text-cyan glow-text-cyan">
                 deserve to know that is what is happening
@@ -631,6 +635,38 @@ export default function Home() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ─── REFLECTION CTA ─── */}
+      <section className="py-16 border-t border-border">
+        <div className="max-w-3xl mx-auto px-6 md:px-8 text-center">
+          <ScrollReveal>
+            <p className="font-mono text-xs text-text-muted tracking-wider uppercase mb-6">
+              Process &amp; Reflection
+            </p>
+            <Link
+              href="/reflection"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-bg-card border border-border-light rounded-lg font-mono text-sm tracking-wider uppercase text-text-primary hover:text-cyan hover:border-cyan transition-all duration-300 group"
+            >
+              Read My Reflection
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 16 16"
+                fill="none"
+                className="transition-transform group-hover:translate-x-1"
+              >
+                <path
+                  d="M6 3l5 5-5 5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
+          </ScrollReveal>
         </div>
       </section>
 

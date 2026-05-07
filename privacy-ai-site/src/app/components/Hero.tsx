@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const DATA_POINTS = [
@@ -22,10 +22,13 @@ const DATA_POINTS = [
 ];
 
 export default function Hero() {
+  const [mounted, setMounted] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [particles, setParticles] = useState<
     { id: number; label: string; x: number; y: number; angle: number }[]
   >([]);
+
+  useEffect(() => setMounted(true), []);
 
   const handleAgree = useCallback(() => {
     if (agreed) return;
@@ -47,15 +50,15 @@ export default function Hero() {
       <div className="absolute inset-0 data-lines opacity-30" />
       <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-bg-deep" />
 
-      {/* Floating particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
+      {/* Floating particles — client-only to avoid hydration mismatch */}
+      {mounted && [5,12,21,30,38,44,52,58,65,73,80,87,14,27,35,49,61,70,77,92].map((pos, i) => (
         <div
           key={i}
           className="data-particle"
           style={{
-            left: `${Math.random() * 100}%`,
-            animationDuration: `${8 + Math.random() * 12}s`,
-            animationDelay: `${Math.random() * 10}s`,
+            left: `${pos}%`,
+            animationDuration: `${8 + (i * 0.6)}s`,
+            animationDelay: `${(i * 0.5)}s`,
           }}
         />
       ))}
